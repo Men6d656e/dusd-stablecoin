@@ -48,6 +48,16 @@ export function explorerTxUrl(
   return base ? `${base}${hash}` : null;
 }
 
+export function explorerAddressUrl(
+  network: NetworkSlug,
+  address: string,
+): string | null {
+  const tx = NETWORKS[network].explorerTxUrl;
+  if (!tx) return null;
+  if (!tx.endsWith("/tx/")) return null;
+  return `${tx.replace(/tx\/$/, "address/")}${address}`;
+}
+
 export function tierLabel(network: NetworkSlug): string {
   return NETWORKS[network].tier === "local" ? "local" : "testnet";
 }
