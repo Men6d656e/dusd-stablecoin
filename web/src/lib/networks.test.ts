@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getDeployment } from "./deployments";
-import { explorerTxUrl, safetyLabel, tierLabel } from "./networks";
+import {
+  explorerAddressUrl,
+  explorerTxUrl,
+  safetyLabel,
+  tierLabel,
+} from "./networks";
 import { NETWORKS, type NetworkSlug } from "./networks.generated";
 
 const rootRegistry = JSON.parse(
@@ -28,6 +33,10 @@ describe("network registry", () => {
       "https://sepolia.basescan.org/tx/0xabc",
     );
     expect(explorerTxUrl("anvil", "0xabc")).toBeNull();
+    expect(explorerAddressUrl("base-sepolia", "0xabc")).toBe(
+      "https://sepolia.basescan.org/address/0xabc",
+    );
+    expect(explorerAddressUrl("anvil", "0xabc")).toBeNull();
   });
 
   it("labels the two axes separately", () => {
