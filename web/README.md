@@ -50,6 +50,8 @@ src/lib/reserves.ts             backing ratio, invariant and status labels
 src/components/ReservesPanel.tsx live reserves and invariant check (W8)
 src/lib/compliance.ts           policy lookup parsing and rule-order explanations
 src/components/CompliancePanel.tsx compliance explorer (W9)
+src/app/error.tsx               route error boundary with retry (W10)
+src/app/not-found.tsx           not-found page inside the shell (W10)
 src/lib/deployments/            per-network manifests + schema + getDeployment()
 src/lib/abi/<network>/          ABI snapshots the app builds from
 src/lib/wagmi/config.ts         both chains, per-network storage key
@@ -70,5 +72,15 @@ pnpm test:e2e:fork   # real write path on an Anvil fork of Base Sepolia
 
 `/api/health` is the truth detector: `expectedChainId` must equal
 `actualChainId`. If it returns 503, the selected network and the RPC disagree.
+
+## Hardening (v1.0.0)
+
+- Every response carries `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`
+  and a restrictive `Permissions-Policy`; `X-Powered-By` is off.
+- Routes have an error boundary with a retry button and a not-found page that
+  keeps the testnet banner and header.
+- Pages are marked `robots: noindex, nofollow` — this is a testnet demo.
+- Version is `1.0.0` in `package.json` and the footer.
 
 Full command matrix and artifact rules: [../RUNBOOK.md](../RUNBOOK.md).
