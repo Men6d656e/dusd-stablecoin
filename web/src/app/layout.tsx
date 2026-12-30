@@ -26,6 +26,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: `dUSD — fiat-backed stablecoin (${activeNetworkConfig.label})`,
   description: `A fiat-backed stablecoin case study on ${activeNetworkConfig.label} (chain ${activeChainId}). ${safetyLabel(activeNetwork)} · No real money.`,
 };
