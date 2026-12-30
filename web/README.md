@@ -48,6 +48,8 @@ src/lib/send.ts                 recipient checks, transfer errors, watchAsset re
 src/components/SendPanel.tsx    send + add-to-wallet flow (W7)
 src/lib/reserves.ts             backing ratio, invariant and status labels
 src/components/ReservesPanel.tsx live reserves and invariant check (W8)
+src/lib/compliance.ts           policy lookup parsing and rule-order explanations
+src/components/CompliancePanel.tsx compliance explorer (W9)
 src/lib/deployments/            per-network manifests + schema + getDeployment()
 src/lib/abi/<network>/          ABI snapshots the app builds from
 src/lib/wagmi/config.ts         both chains, per-network storage key
