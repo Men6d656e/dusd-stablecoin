@@ -44,6 +44,8 @@ src/lib/mint.ts                 mint parsing, approval and error mapping
 src/components/MintPanel.tsx    approve → mint flow (W5)
 src/lib/redeem.ts               redeem parsing, scale check and error mapping
 src/components/RedeemPanel.tsx  approve → redeem flow (W6)
+src/lib/send.ts                 recipient checks, transfer errors, watchAsset request
+src/components/SendPanel.tsx    send + add-to-wallet flow (W7)
 src/lib/deployments/            per-network manifests + schema + getDeployment()
 src/lib/abi/<network>/          ABI snapshots the app builds from
 src/lib/wagmi/config.ts         both chains, per-network storage key
