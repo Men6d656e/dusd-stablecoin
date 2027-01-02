@@ -6,7 +6,7 @@ export default function ReservesPage() {
     <section className="space-y-6">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold">Reserves</h1>
-        <p className="text-neutral-500">
+        <p className="text-muted-foreground">
           Live proof of reserves on {activeNetworkConfig.label}. The vault holds
           mUSDC collateral and the dUSD token tracks supply; this page reads
           both from the chain every block and checks the reserve invariant{" "}
@@ -15,10 +15,8 @@ export default function ReservesPage() {
         </p>
       </div>
       <ReservesPanel />
-      <div className="rounded-md border border-neutral-200 p-4 text-xs text-neutral-600 dark:border-neutral-800">
-        <p className="font-medium text-neutral-800 dark:text-neutral-200">
-          What the numbers mean
-        </p>
+      <div className="rounded-md border border-border p-4 text-xs text-muted-foreground ">
+        <p className="font-medium text-foreground">What the numbers mean</p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
             <span className="font-medium">Vault collateral</span> is{" "}

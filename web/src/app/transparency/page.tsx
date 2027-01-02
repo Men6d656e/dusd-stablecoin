@@ -59,19 +59,19 @@ export default function TransparencyPage() {
     <section className="space-y-6">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold">Transparency</h1>
-        <p className="text-neutral-500">
+        <p className="text-muted-foreground">
           What is real and what is simulated in this case study.{" "}
           {safetyLabel(activeNetwork)} · {activeNetworkConfig.label} · No real
           money.
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-md border border-neutral-200 dark:border-neutral-800">
+      <div className="overflow-x-auto rounded-md border border-border">
         <table className="w-full text-left text-sm">
           <caption className="px-4 pt-4 text-left text-sm font-medium">
             Real vs simulated
           </caption>
-          <thead className="border-b border-neutral-200 text-xs uppercase text-neutral-500 dark:border-neutral-800">
+          <thead className="border-b border-border text-xs uppercase text-muted-foreground ">
             <tr>
               <th className="px-4 py-2">Layer</th>
               <th className="px-4 py-2">What is real</th>
@@ -85,10 +85,10 @@ export default function TransparencyPage() {
                 className="border-b border-neutral-100 last:border-0 dark:border-neutral-900"
               >
                 <td className="px-4 py-3 font-medium">{row.layer}</td>
-                <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                <td className="px-4 py-3 text-muted-foreground dark:text-neutral-400">
                   {row.real}
                 </td>
-                <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                <td className="px-4 py-3 text-muted-foreground dark:text-neutral-400">
                   {row.simulated}
                 </td>
               </tr>
@@ -99,13 +99,13 @@ export default function TransparencyPage() {
 
       <div className="space-y-2">
         <h2 className="text-lg font-semibold">Deployed contracts</h2>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-muted-foreground">
           Addresses come from the {activeNetworkConfig.label} deployment
           manifest. Nothing in the app hard-codes them.
         </p>
-        <div className="overflow-x-auto rounded-md border border-neutral-200 dark:border-neutral-800">
+        <div className="overflow-x-auto rounded-md border border-border">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-neutral-200 text-xs uppercase text-neutral-500 dark:border-neutral-800">
+            <thead className="border-b border-border text-xs uppercase text-muted-foreground ">
               <tr>
                 <th className="px-4 py-2">Contract</th>
                 <th className="px-4 py-2">Role</th>
@@ -125,7 +125,7 @@ export default function TransparencyPage() {
                     className="border-b border-neutral-100 last:border-0 dark:border-neutral-900"
                   >
                     <td className="px-4 py-3 font-medium">{name}</td>
-                    <td className="px-4 py-3 text-neutral-600 dark:text-neutral-400">
+                    <td className="px-4 py-3 text-muted-foreground dark:text-neutral-400">
                       {role}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs">
@@ -150,10 +150,8 @@ export default function TransparencyPage() {
         </div>
       </div>
 
-      <div className="rounded-md border border-neutral-200 p-4 text-xs text-neutral-600 dark:border-neutral-800">
-        <p className="font-medium text-neutral-800 dark:text-neutral-200">
-          Reproduce the deployment
-        </p>
+      <div className="rounded-md border border-border p-4 text-xs text-muted-foreground ">
+        <p className="font-medium text-foreground">Reproduce the deployment</p>
         <p className="mt-2">
           Manifest:{" "}
           <code className="font-mono">

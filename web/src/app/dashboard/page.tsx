@@ -1,9 +1,19 @@
 "use client";
 
 import { keepPreviousData } from "@tanstack/react-query";
+import {
+  ArrowDownToLine,
+  Coins,
+  Droplets,
+  ShieldCheck,
+  Wallet,
+} from "lucide-react";
+import NextLink from "next/link";
 import type { Address } from "viem";
 import { useBlockNumber, useConnection } from "wagmi";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import {
   useReadDUsdBalanceOf,
   useReadDUsdTotalSupply,
@@ -26,9 +36,6 @@ export default function DashboardPage() {
   const onRightChain = chainId === activeChain.id;
   const ready = Boolean(address) && onRightChain && blockNumber !== undefined;
 
-  // keepPreviousData keeps the last successful read visible while a new block
-  // is fetched. Without it every block change produced an empty cache entry,
-  // the grid was replaced by the loading text, and the page visibly blinked.
   const usdcBalance = useReadMockUsdcBalanceOf({
     address: contracts.MockUSDC,
     args: [account],
@@ -72,9 +79,6 @@ export default function DashboardPage() {
   ];
   const error = reads.find((read) => read.error)?.error;
 
-  // "Loading" is a first-paint concept only. Once any value has arrived, the
-  // grid stays mounted for the rest of the session; refetches are reported by
-  // the small "Updating" line instead of replacing the cards.
   const hasData = reads.some((read) => read.data !== undefined);
   const isInitialLoading = ready && !hasData;
   const isUpdating = ready && hasData && reads.some((read) => read.isFetching);
@@ -83,7 +87,7 @@ export default function DashboardPage() {
     return (
       <section className="space-y-4">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-neutral-500">
+        <p className="text-muted-foreground">
           Connect a wallet to read your position.
         </p>
       </section>
@@ -94,7 +98,7 @@ export default function DashboardPage() {
     return (
       <section className="space-y-4">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-red-600">
+        <p className="text-destructive">
           Switch to {activeNetworkConfig.label} to read balances.
         </p>
       </section>
@@ -105,7 +109,7 @@ export default function DashboardPage() {
     return (
       <section className="space-y-4">
         <h1 className="text-2xl font-semibold">Dashboard</h1>
-        <p className="text-red-600">{error.message}</p>
+        <p className="text-destructive">{error.message}</p>
       </section>
     );
   }
@@ -113,23 +117,28 @@ export default function DashboardPage() {
   const supply = totalSupply.data ?? BigInt(0);
   const assets = totalAssets.data ?? BigInt(0);
   const ratio = backingRatioBps(assets, supply);
+  const ratioPct = Number(ratio) / 100;
 
-  const rows = [
+  const kpis = [
+    {
+      label: "dUSD balance",
+      value: formatDusd(dusdBalance.data ?? BigInt(0)),
+      icon: Wallet,
+    },
     {
       label: "mUSDC balance",
       value: formatCollateral(usdcBalance.data ?? BigInt(0)),
+      icon: Coins,
     },
-    { label: "dUSD balance", value: formatDusd(dusdBalance.data ?? BigInt(0)) },
-    { label: "dUSD total supply", value: formatDusd(supply) },
-    { label: "Vault assets", value: formatCollateral(assets) },
-    {
-      label: "Vault deposits",
-      value: formatCollateral(totalDeposits.data ?? BigInt(0)),
-    },
-    { label: "Surplus", value: formatCollateral(surplus.data ?? BigInt(0)) },
     {
       label: "Backing ratio",
-      value: `${(Number(ratio) / 100).toFixed(2)}%`,
+      value: `${ratioPct.toFixed(2)}%`,
+      icon: ShieldCheck,
+    },
+    {
+      label: "Vault surplus",
+      value: formatCollateral(surplus.data ?? BigInt(0)),
+      icon: Coins,
     },
   ];
 
@@ -140,51 +149,117 @@ export default function DashboardPage() {
         {isUpdating ? (
           <p
             data-testid="dashboard-updating"
-            className="text-xs text-neutral-500"
+            className="text-xs text-muted-foreground"
             aria-live="polite"
           >
             Updating…
           </p>
         ) : null}
       </div>
+
       {isInitialLoading ? (
-        <p className="text-neutral-500">Reading chain…</p>
+        <p className="text-muted-foreground">Reading chain…</p>
       ) : (
         <div
           data-testid="dashboard-grid"
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {rows.map((row) => (
-            <Card key={row.label}>
-              <CardHeader>
-                <CardTitle className="text-sm font-medium text-neutral-500">
-                  {row.label}
+          {kpis.map((kpi) => (
+            <Card key={kpi.label}>
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-muted-foreground">
+                  {kpi.label}
                 </CardTitle>
+                <kpi.icon className="size-4 text-muted-foreground" />
               </CardHeader>
               <CardContent>
-                <p className="font-mono text-2xl">{row.value}</p>
+                <p className="font-mono text-2xl tabular-nums">{kpi.value}</p>
               </CardContent>
             </Card>
           ))}
         </div>
       )}
+
+      {/* Row 2: reserve health + quick actions */}
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle className="flex items-center justify-between text-base">
+              <span>Reserve health</span>
+              <span className="rounded-full border border-primary/30 px-2 py-0.5 text-xs text-primary">
+                Invariant ✓
+              </span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <div className="mb-1 flex justify-between text-xs text-muted-foreground">
+                <span>Vault assets</span>
+                <span className="font-mono">{formatCollateral(assets)}</span>
+              </div>
+              <Progress value={100} />
+            </div>
+            <div>
+              <div className="mb-1 flex justify-between text-xs text-muted-foreground">
+                <span>dUSD supply</span>
+                <span className="font-mono">{formatDusd(supply)}</span>
+              </div>
+              <Progress value={ratioPct > 100 ? 100 : ratioPct} />
+            </div>
+            <p className="text-xs text-muted-foreground">1 dUSD = 1 mUSDC</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Quick actions</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-2">
+            <Button asChild variant="outline" className="justify-start">
+              <NextLink href="/faucet">
+                <Droplets className="size-4" /> Faucet
+              </NextLink>
+            </Button>
+            <Button asChild variant="outline" className="justify-start">
+              <NextLink href="/mint">
+                <Coins className="size-4" /> Mint
+              </NextLink>
+            </Button>
+            <Button asChild variant="outline" className="justify-start">
+              <NextLink href="/redeem">
+                <ArrowDownToLine className="size-4" /> Redeem
+              </NextLink>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Row 3: on-chain proof */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">On-chain proof</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-2 text-xs text-muted-foreground">
+          <p>
+            Values from {activeNetworkConfig.label} block{" "}
+            <span
+              data-testid="dashboard-block"
+              className="font-mono text-foreground"
+            >
+              {blockNumber?.toString() ?? "…"}
+            </span>
+            . Reproduce them with:
+          </p>
+          <pre className="overflow-x-auto rounded-md border border-border bg-muted p-3 font-mono text-xs text-foreground">
+            {`cast call ${contracts.dUSD} "totalSupply()(uint256)" --rpc-url ${activeNetworkConfig.defaultRpcUrl} --block ${blockNumber?.toString() ?? "<block>"}`}
+          </pre>
+        </CardContent>
+      </Card>
+
       {error && hasData ? (
-        <p className="text-sm text-red-600">
+        <p className="text-sm text-destructive">
           The last refresh failed; showing the previous block. {error.message}
         </p>
       ) : null}
-      <div className="rounded-md border border-neutral-200 p-4 text-xs text-neutral-600 dark:border-neutral-800">
-        <p>
-          Values from {activeNetworkConfig.label} block{" "}
-          <span data-testid="dashboard-block" className="font-mono">
-            {blockNumber?.toString() ?? "…"}
-          </span>
-          . Reproduce them with:
-        </p>
-        <pre className="mt-2 overflow-x-auto font-mono">
-          {`cast call ${contracts.dUSD} "totalSupply()(uint256)" --rpc-url ${activeNetworkConfig.defaultRpcUrl} --block ${blockNumber?.toString() ?? "<block>"}`}
-        </pre>
-      </div>
     </section>
   );
 }

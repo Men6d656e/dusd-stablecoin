@@ -1,9 +1,11 @@
 "use client";
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "next-themes";
 import { type ReactNode, useState } from "react";
 import { Toaster } from "sonner";
 import { type State, WagmiProvider } from "wagmi";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { wagmiConfig } from "@/lib/wagmi/config";
 
 export function Providers({
@@ -16,15 +18,22 @@ export function Providers({
   const [queryClient] = useState(() => new QueryClient());
 
   return (
-    <WagmiProvider
-      config={wagmiConfig}
-      initialState={initialState}
-      reconnectOnMount={Boolean(initialState)}
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
     >
-      <QueryClientProvider client={queryClient}>
-        {children}
-        <Toaster position="bottom-right" />
-      </QueryClientProvider>
-    </WagmiProvider>
+      <WagmiProvider
+        config={wagmiConfig}
+        initialState={initialState}
+        reconnectOnMount={Boolean(initialState)}
+      >
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>{children}</TooltipProvider>
+          <Toaster position="bottom-right" />
+        </QueryClientProvider>
+      </WagmiProvider>
+    </ThemeProvider>
   );
 }

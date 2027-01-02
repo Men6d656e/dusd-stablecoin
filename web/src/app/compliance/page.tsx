@@ -6,7 +6,7 @@ export default function CompliancePage() {
     <section className="space-y-6">
       <div className="space-y-2">
         <h1 className="text-2xl font-semibold">Compliance</h1>
-        <p className="text-neutral-500">
+        <p className="text-muted-foreground">
           Compliance explorer for the policy on {activeNetworkConfig.label}.
           Read the allowlist and jurisdiction switches, then look up any
           address: the panel calls the policy&apos;s view functions and explains
@@ -15,10 +15,8 @@ export default function CompliancePage() {
         </p>
       </div>
       <CompliancePanel />
-      <div className="rounded-md border border-neutral-200 p-4 text-xs text-neutral-600 dark:border-neutral-800">
-        <p className="font-medium text-neutral-800 dark:text-neutral-200">
-          The policy, in order
-        </p>
+      <div className="rounded-md border border-border p-4 text-xs text-muted-foreground ">
+        <p className="font-medium text-foreground">The policy, in order</p>
         <ol className="mt-2 list-decimal space-y-1 pl-5">
           <li>The zero address is never allowed.</li>
           <li>

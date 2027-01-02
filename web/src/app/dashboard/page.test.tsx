@@ -108,7 +108,7 @@ describe("DashboardPage", () => {
     expect(screen.queryByText("Reading chain…")).toBeNull();
     expect(screen.getByTestId("dashboard-updating")).not.toBeNull();
     expect(screen.getByTestId("dashboard-block").textContent).toBe("101");
-    expect(screen.getByText("dUSD total supply")).not.toBeNull();
+    expect(screen.getByText("mUSDC balance")).not.toBeNull();
 
     state.blockNumber = BigInt(102);
     state.isFetching = false;
